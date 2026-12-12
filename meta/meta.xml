@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app version="1">
+    <name>SoundU</name>
+    <coder>SoundCloud-WiiU contributors</coder>
+    <version>1.0.0</version>
+    <release_date>20260612000000</release_date>
+    <olv_accesskey>3075354001</olv_accesskey>
+    <short_description>Unofficial SoundCloud client for Wii U: charts, search and MP3 playback</short_description>
+    <long_description>Unofficial SoundCloud client for Nintendo Wii U (Aroma/WUHB), built on the Spotify-WiiU shell. API v2 charts and search, MP3 streaming playback (minimp3), queue with shuffle/repeat, liked tracks and listening history stored on SD. Not affiliated with SoundCloud AB or Spotify.
+
+Controls: D-Pad up/down select, A play/pause, X pause/shuffle, Y next genre/query or like (Library), L/R switch tab, Left/Right seek 10s, ZL/ZR prev/next track, +/- volume, R-stick click repeat, B exit.
+
+Setup: edit content/client_id.txt (or content/proxy.txt for the Worker proxy) in /wiiu/apps/soundcloud-wiiu/content/ on SD, and queries.txt for search presets.</long_description>
+</app>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1, user-scalable=no">
+<title>SoundCloud для Wii U</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="view-tv">
+  <!-- HEADER -->
+  <header id="topbar">
+    <div class="logo"><span class="logo-bars"><i></i><i></i><i></i><i></i><i></i></span> Sound<span>Cloud</span><em>Wii&nbsp;U</em></div>
+    <nav id="tabs" role="tablist">
+      <button class="tab active" data-view="home" tabindex="-1">Главная</button>
+      <button class="tab" data-view="search" tabindex="-1">Поиск</button>
+      <button class="tab" data-view="library" tabindex="-1">Библиотека</button>
+      <button class="tab" data-view="settings" tabindex="-1">Настройки</button>
+    </nav>
+    <div id="net-state" class="net ok">● сеть</div>
+  </header>
+
+  <!-- HOME -->
+  <main id="view-home" class="view active">
+    <section class="hero">
+      <h1>Что послушать?</h1>
+      <p>Чарты, новые треки и подборка демо-режима — прямо на телевизоре.</p>
+      <div class="hero-actions">
+        <button id="btn-hero-play" class="btn primary focusable">▶ Играть подборку</button>
+        <button id="btn-hero-search" class="btn focusable">⌕ Найти трек</button>
+      </div>
+    </section>
+    <div class="section-head"><h2>🔥 Сейчас в чартах</h2><div class="pills" id="chart-pills">
+      <button class="pill active focusable" data-genre="all">Все</button>
+      <button class="pill focusable" data-genre="electronic">Электроника</button>
+      <button class="pill focusable" data-genre="hiphop">Hip-Hop</button>
+      <button class="pill focusable" data-genre="rock">Rock</button>
+      <button class="pill focusable" data-genre="ambient">Ambient</button>
+    </div></div>
+    <div id="home-grid" class="track-grid"><p class="hint">Загрузка…</p></div>
+    <div class="section-head"><h2>🆕 Новые треки</h2></div>
+    <div id="new-list" class="track-list"></div>
+  </main>
+
+  <!-- SEARCH -->
+  <main id="view-search" class="view">
+    <form id="search-form" class="search-row">
+      <input id="search-input" type="search" autocomplete="off" placeholder="Трек, исполнитель или плейлист… (кнопка Y)">
+      <button class="btn primary focusable" type="submit">Найти</button>
+    </form>
+    <div class="pills" id="search-type">
+      <button class="pill active focusable" data-type="tracks">Треки</button>
+      <button class="pill focusable" data-type="users">Люди</button>
+      <button class="pill focusable" data-type="playlists">Плейлисты</button>
+    </div>
+    <div id="search-meta" class="meta-line"></div>
+    <div id="search-results" class="track-list"><p class="hint">Введите запрос и нажмите A / «Найти». На GamePad откроется экранная клавиатура.</p></div>
+    <button id="btn-more" class="btn focusable hidden">Показать ещё</button>
+  </main>
+
+  <!-- LIBRARY -->
+  <main id="view-library" class="view">
+    <h1 class="page-title">Библиотека</h1>
+    <p class="sub">Лайки и история хранятся локально на консоли (localStorage).</p>
+    <div class="section-head"><h2>❤ Понравившиеся</h2></div>
+    <div id="liked-list" class="track-list"></div>
+    <div class="section-head"><h2>↺ История прослушивания</h2><button id="btn-clear-history" class="btn small focusable">Очистить</button></div>
+    <div id="history-list" class="track-list"></div>
+    <div class="section-head"><h2>Мой профиль</h2></div>
+    <div id="profile-box" class="panel"><p class="hint">В настройках укажите Client ID и, при желании, OAuth-токен — здесь появится ваш профиль, лента и плейлисты.</p></div>
+  </main>
+
+  <!-- SETTINGS -->
+  <main id="view-settings" class="view">
+    <h1 class="page-title">Настройки</h1>
+    <div class="panel settings">
+      <label>Client ID SoundCloud
+        <input id="set-client-id" type="text" autocomplete="off" placeholder="например: a3e059563d7fd3372b49b37f00a00bcf">
+        <small>Получить: soundcloud.com → Your apps → Create app. Без него работает демо-подборка.</small></label>
+      <label>Версия API
+        <select id="set-api-version"><option value="v2">v2 (api-v2.soundcloud.com)</option><option value="v1">v1 (api.soundcloud.com)</option></select></label>
+      <label>Прокси (необязательно)
+        <input id="set-proxy" type="url" placeholder="https://my-worker.workers.dev">
+        <small>Worker из папки proxy/ подставит Client ID и уберёт проблемы с CORS/редиректами.</small></label>
+      <label>OAuth-токен (необязательно)
+        <input id="set-token" type="password" placeholder="oauth_token">
+        <small>Нужен для лайков от вашего имени, ленты и профиля. Хранится только на этой консоли.</small></label>
+      <label class="check"><input id="set-autolike" type="checkbox"> Автоматически сохранять в историю</label>
+      <div class="row">
+        <button id="btn-save-settings" class="btn primary focusable">Сохранить</button>
+        <button id="btn-test-api" class="btn focusable">Проверить соединение</button>
+        <button id="btn-demo" class="btn focusable">Включить демо-режим</button>
+      </div>
+      <p id="settings-status" class="status"></p>
+    </div>
+    <div class="panel">
+      <h3>Управление GamePad</h3>
+      <ul class="keys">
+        <li><b>Крестовина / стик</b> — навигация по пунктам</li>
+        <li><b>A</b> — выбрать / играть &nbsp; <b>B</b> — назад</li>
+        <li><b>X</b> — пауза/продолжить &nbsp; <b>Y</b> — поиск</li>
+        <li><b>L / R</b> — вкладки &nbsp; <b>− / +</b> — громкость</li>
+        <li><b>ZL / ZR</b> — предыдущий / следующий трек</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- TRACK DETAIL (overlay) -->
+  <section id="detail" class="detail hidden" aria-hidden="true">
+    <button id="detail-close" class="btn small focusable">← Назад (B)</button>
+    <div class="detail-body">
+      <img id="detail-art" alt="">
+      <div class="detail-info">
+        <h2 id="detail-title"></h2>
+        <p id="detail-user" class="user-line"></p>
+        <p id="detail-meta" class="meta-line"></p>
+        <p id="detail-desc" class="desc"></p>
+        <div class="row">
+          <button id="detail-play" class="btn primary focusable">▶ Играть</button>
+          <button id="detail-queue" class="btn focusable">+ В очередь</button>
+          <button id="detail-like" class="btn focusable">♡ Лайк</button>
+        </div>
+        <canvas id="waveform" width="640" height="96"></canvas>
+        <h3>Комментарии</h3>
+        <div id="detail-comments" class="comments"><p class="hint">Загрузка…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEUE overlay -->
+  <section id="queue-panel" class="detail hidden">
+    <button id="queue-close" class="btn small focusable">← Назад (B)</button>
+    <h2>Очередь воспроизведения</h2>
+    <div id="queue-list" class="track-list"></div>
+    <div class="row">
+      <button id="queue-clear" class="btn focusable">Очистить очередь</button>
+      <button id="queue-shuffle" class="btn focusable">Перемешать</button>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+
+  <!-- PLAYER BAR -->
+  <footer id="player">
+    <img id="np-art" alt="">
+    <div class="np-info"><div id="np-title">Ничего не играет</div><div id="np-user"></div></div>
+    <div class="np-controls">
+      <button id="btn-prev" class="pbtn focusable" title="ZR/ZL">⏮</button>
+      <button id="btn-play" class="pbtn big focusable">▶</button>
+      <button id="btn-next" class="pbtn focusable">⏭</button>
+      <button id="btn-shuffle" class="pbtn focusable">⇄</button>
+      <button id="btn-repeat" class="pbtn focusable">↻</button>
+    </div>
+    <div class="np-progress">
+      <span id="t-cur">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" class="focusable">
+      <span id="t-dur">0:00</span>
+    </div>
+    <div class="np-vol"><span>🔊</span><input id="volume" type="range" min="0" max="100" value="80"></div>
+    <button id="btn-queue" class="pbtn focusable" title="Очередь">☰<span id="queue-count"></span></button>
+    <button id="btn-like-current" class="pbtn focusable">♡</button>
+  </footer>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+<script src="js/api.js"></script>
+<script src="js/store.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
